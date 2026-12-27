@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — OrderVault</title>
+  <style>
+    body {
+      margin: 0; background: #0b1120; color: #e2e8f0;
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 32px; margin: 0 0 6px; color: #f8fafc; }
+    h2 { font-size: 19px; margin-top: 28px; color: #6ee7b7; }
+    a { color: #6ee7b7; }
+    .card {
+      background: #111827; border: 1px solid #263244;
+      border-radius: 12px; padding: 24px; margin-top: 24px;
+    }
+    ul { padding-left: 20px; }
+    .muted { color: #94a3b8; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">&larr; Back to OrderVault</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: December 27, 2026</p>
+
+    <div class="card">
+      <h2>1. Zero Data Collection</h2>
+      <p>OrderVault is built with a strict local-first architecture. We do <strong>not</strong> collect, transmit, store, or sell your Amazon order history, product titles, invoice PDFs, shipping addresses, totals, passwords, or session cookies.</p>
+      <p>The extension contains no analytics SDKs, no tracking pixels, and no advertising scripts.</p>
+
+      <h2>2. Local Browser Processing</h2>
+      <p>When you click Scan or Find Invoice Links, OrderVault reads your active Amazon Orders tab locally inside Chrome using your already-authenticated browser session:</p>
+      <ul>
+        <li>Collected orders, preferences, and diagnostics are stored locally in <code>chrome.storage.local</code>.</li>
+        <li>Exported CSV, JSON, and PDF invoice files are saved straight to your Downloads folder.</li>
+        <li>You can delete all cached records at any time using <strong>Orders &rarr; Clear All</strong>.</li>
+      </ul>
+
+      <h2>3. Optional Pro License Verification</h2>
+      <p>If you choose to purchase and activate an OrderVault Pro license key, only the license key string and a generic device label are sent directly to our payment provider's public license endpoint (Dodo Payments) to validate the key. No Amazon order data or personal browsing history is ever included.</p>
+
+      <h2>4. Permissions Explained</h2>
+      <ul>
+        <li><strong>sidePanel:</strong> Shows the OrderVault workspace beside your Amazon Orders tab.</li>
+        <li><strong>storage:</strong> Saves collected order records, settings, and license state locally.</li>
+        <li><strong>downloads:</strong> Saves exported spreadsheets and PDF invoices to your computer.</li>
+        <li><strong>tabs:</strong> Checks whether the active tab is a supported Amazon Orders page.</li>
+        <li><strong>scripting &amp; Amazon host permissions:</strong> Reads order cards and invoice menus on the 12 supported Amazon marketplaces solely when triggered by you.</li>
+      </ul>
+
+      <h2>5. Contact</h2>
+      <p>Questions or privacy requests: <a href="mailto:sasilabssupport@gmail.com">sasilabssupport@gmail.com</a> (SasiLabs Support)</p>
+    </div>
+  </main>
+</body>
+</html>

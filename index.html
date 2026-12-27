@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrderVault — Export Amazon Orders &amp; Tax Invoices Locally</title>
+  <meta name="description" content="Export Amazon order history to Excel-ready CSV/JSON, generate monthly GST/tax summaries, and batch-download PDF invoices 100% locally in Chrome." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #182235;
+      --border: #263244;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-text: #6ee7b7;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--text); }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 54px); line-height: 1.08;
+      letter-spacing: -0.03em; margin: 0 auto 18px; max-width: 780px;
+    }
+    .subtitle {
+      font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto 30px;
+    }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-alt); border-color: var(--border); color: var(--text); }
+    .trust { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; margin: 48px 0;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .section-title { text-align: center; font-size: 30px; letter-spacing: -0.02em; margin: 64px 0 12px; }
+    .section-sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 560px; }
+    .pricing {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px; max-width: 760px; margin: 0 auto 64px;
+    }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 18px 40px rgba(16, 185, 129, 0.08);
+    }
+    .price-num { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+    .price-note { font-size: 13px; color: var(--muted); }
+    ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 14.5px; display: grid; gap: 8px; }
+    .markets {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 56px;
+    }
+    .market-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted);
+    }
+    .faq { max-width: 720px; margin: 0 auto 72px; display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 28px 0 40px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="icon-128.png" alt="OrderVault logo" />
+        <span>OrderVault</span>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">100% Local Processing · Zero Server Uploads</div>
+      <h1>Export Amazon Orders &amp; Bulk-Download Tax Invoices in Seconds</h1>
+      <p class="subtitle">
+        Amazon removed its native CSV order report. OrderVault runs right inside your Chrome side panel to generate clean Excel/CSV reports, monthly GST/tax summaries, and organized PDF invoice folders — without your data ever leaving your computer.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Install on Chrome — Free</a>
+        <a class="btn btn-secondary" href="#pricing">Get Pro (One-Time)</a>
+      </div>
+      <p class="trust">Works across 12 Amazon marketplaces · No account required · No subscription lock-in</p>
+    </section>
+
+    <section id="features" class="grid-3">
+      <div class="card">
+        <h3>Excel-Ready CSV &amp; JSON</h3>
+        <p>Export Orders CSV, line-item Breakdown (ASIN, qty, price, seller), Monthly Tax/GST Summary, and full JSON backups with UTF-8 BOM for perfect Excel rendering.</p>
+      </div>
+      <div class="card">
+        <h3>Bulk GST &amp; Tax Invoice PDFs</h3>
+        <p>Automatically discovers real PDF tax invoices inside Amazon's invoice menu, skips warranty slips by default, and saves files cleanly into <code>Downloads/OrderVault/YYYY/</code>.</p>
+      </div>
+      <div class="card">
+        <h3>100% Private &amp; Local</h3>
+        <p>Zero cookies sent off-device. Zero analytics. Zero cloud storage. Runs directly inside your own logged-in Chrome tab with pause, resume, and gentle rate-limit pacing.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">12 Supported Marketplaces</h2>
+    <p class="section-sub">One lightweight extension works across personal and business Amazon accounts worldwide.</p>
+    <div class="markets">
+      <span class="market-chip">amazon.in (GST)</span>
+      <span class="market-chip">amazon.com</span>
+      <span class="market-chip">amazon.co.uk (VAT)</span>
+      <span class="market-chip">amazon.ca</span>
+      <span class="market-chip">amazon.de</span>
+      <span class="market-chip">amazon.fr</span>
+      <span class="market-chip">amazon.it</span>
+      <span class="market-chip">amazon.es</span>
+      <span class="market-chip">amazon.com.au</span>
+      <span class="market-chip">amazon.co.jp</span>
+      <span class="market-chip">amazon.sg</span>
+      <span class="market-chip">amazon.ae</span>
+    </div>
+
+    <h2 id="pricing" class="section-title">Simple One-Time Pricing</h2>
+    <p class="section-sub">Verify it works on your real orders first. Pay once when you need full-year accounting exports.</p>
+
+    <div class="pricing">
+      <div class="price-card">
+        <div>
+          <strong>Free Plan</strong>
+          <div class="price-num">$0</div>
+          <div class="price-note">No sign-up needed</div>
+        </div>
+        <ul>
+          <li>Scan unlimited pages &amp; preview orders locally</li>
+          <li>Export up to 15 orders per CSV/JSON file</li>
+          <li>Download up to 5 PDF invoices</li>
+          <li>Full monthly Tax / GST summary preview</li>
+        </ul>
+        <a class="btn btn-secondary" href="#">Add to Chrome (Store Link Soon)</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <strong>OrderVault Pro</strong>
+          <div class="price-num">$14.99 <span style="font-size:16px;color:var(--muted);font-weight:500;">/ ₹499 India</span></div>
+          <div class="price-note">One-time lifetime unlock · No monthly subscription</div>
+        </div>
+        <ul>
+          <li>Unlimited Orders CSV, Items CSV &amp; Tax/GST summaries</li>
+          <li>Unlimited bulk PDF tax invoice downloads</li>
+          <li>Tax-invoice-only filter (skip warranty/pslip PDFs)</li>
+          <li>Instant license key activation inside the extension</li>
+        </ul>
+        <a class="btn btn-primary" href="#">Buy Pro Key (Dodo Link Here)</a>
+      </div>
+    </div>
+
+    <h2 id="faq" class="section-title">Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Does OrderVault upload my Amazon orders or password anywhere?</summary>
+        <p>Never. All parsing, storage, CSV generation, and PDF downloads run 100% locally inside your browser. OrderVault has no servers that receive your order history or cookies.</p>
+      </details>
+      <details>
+        <summary>Does it download real GST tax invoice PDFs on Amazon.in?</summary>
+        <p>Yes. Click "Find Invoice Links" on the Invoices tab to resolve Amazon's invoice menu, then "Download PDFs" saves direct PDF tax invoices neatly organized by year.</p>
+      </details>
+      <details>
+        <summary>What if Amazon asks for sign-in or verification during a big scan?</summary>
+        <p>OrderVault immediately pauses safely and preserves every order already collected. Once you finish signing in inside your Amazon tab, click scan again.</p>
+      </details>
+      <details>
+        <summary>Is this a monthly subscription?</summary>
+        <p>No. OrderVault Pro is a single one-time payment — ideal for annual tax filing, freelancers, small businesses, and accountants.</p>
+      </details>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 SasiLabs · OrderVault. Not affiliated with Amazon.</span>
+      <div style="display:flex;gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:sasilabssupport@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
