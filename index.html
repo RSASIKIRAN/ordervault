@@ -92,7 +92,6 @@
       font: 16px/1.6 var(--sans);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.24s ease, color 0.24s ease;
     }
     a { color: inherit; }
     img { max-width: 100%; height: auto; }
@@ -240,7 +239,6 @@
       background: var(--btn-ghost);
       border-color: var(--line-strong);
       color: var(--ink);
-      backdrop-filter: blur(10px);
     }
     .btn-glass:hover { background: var(--btn-ghost-hover); border-color: var(--accent); }
 
@@ -250,24 +248,21 @@
       padding-block: 84px 98px;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
-      background-color: #02060d;
-      background-image:
-        linear-gradient(180deg, rgba(2, 6, 13, 0.14) 0%, rgba(2, 6, 13, 0.0) 68%, var(--bg-deep) 100%),
-        linear-gradient(90deg, rgba(2, 6, 13, 0.84) 0%, rgba(2, 6, 13, 0.42) 45%, rgba(2, 6, 13, 0.0) 100%),
-        url("hero-orbit.jpg");
-      background-position: center, center, right 62%;
-      background-size: cover, cover, cover;
-      background-repeat: no-repeat;
+      background: #02060d url("hero-orbit.jpg") right 62% / cover no-repeat;
     }
-    :root:has(#day-toggle:checked) .hero {
-      background-color: #eef4fa;
-      background-image:
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(2, 6, 13, 0.14) 0%, rgba(2, 6, 13, 0.0) 68%, var(--bg-deep) 100%),
+        linear-gradient(90deg, rgba(2, 6, 13, 0.84) 0%, rgba(2, 6, 13, 0.42) 45%, rgba(2, 6, 13, 0.0) 100%);
+    }
+    :root:has(#day-toggle:checked) .hero::before {
+      background:
         linear-gradient(180deg, rgba(241, 246, 251, 0.72) 0%, rgba(235, 243, 251, 0.55) 60%, var(--bg-deep) 100%),
-        linear-gradient(90deg, rgba(241, 246, 251, 0.94) 0%, rgba(241, 246, 251, 0.78) 52%, rgba(226, 239, 250, 0.42) 100%),
-        url("hero-orbit.jpg");
-      background-position: center, center, right 48%;
-      background-size: cover, cover, cover;
-      background-repeat: no-repeat;
+        linear-gradient(90deg, rgba(241, 246, 251, 0.94) 0%, rgba(241, 246, 251, 0.78) 52%, rgba(226, 239, 250, 0.42) 100%);
     }
 
     /* Delicate edge vignette for hero depth */
@@ -298,7 +293,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 22px;
-      backdrop-filter: blur(8px);
     }
     .pulse-dot {
       width: 7px;
@@ -364,8 +358,6 @@
       border: 1px solid var(--line-strong);
       box-shadow: var(--shadow-glow);
       overflow: hidden;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
     }
     .viewport-bar {
       display: flex;
@@ -465,9 +457,7 @@
       border-radius: var(--r);
       padding: 28px;
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
     .glass-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
     .orb {
@@ -554,7 +544,6 @@
       border: 1px solid var(--line);
       border-radius: var(--r);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(14px);
     }
     .compare-table {
       width: 100%;
@@ -649,7 +638,6 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      backdrop-filter: blur(16px);
     }
     .tier.pro {
       background: var(--bg-pro);
@@ -829,7 +817,7 @@
       nav a:not(.nav-cta) { display: none; }
       .theme-btn { padding: 6px 10px; font-size: 11px; }
       .nav-cta { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
-      .hero { padding-block: 42px 54px; background-position: center, center, 68% center; }
+      .hero { padding-block: 42px 54px; background-position: 68% center; }
       .section { padding-block: 54px; }
       .hero-grid, .steps, .bento, .pricing-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .cta-row { flex-direction: column; }
