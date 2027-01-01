@@ -32,15 +32,12 @@
       --chip-bg: rgba(15, 34, 54, 0.75);
       --chip-hot-bg: rgba(34, 211, 238, 0.14);
       --chip-hot-line: rgba(56, 189, 248, 0.55);
-      --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      --shadow-glow: 0 0 0 1px rgba(125, 211, 252, 0.18), 0 30px 90px -30px rgba(34, 211, 238, 0.32);
-      --nav-bg: rgba(4, 11, 20, 0.76);
-      --table-head: rgba(14, 34, 56, 0.95);
+      --shadow-card: 0 12px 28px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-glow: 0 0 0 1px rgba(125, 211, 252, 0.2), 0 16px 36px -18px rgba(34, 211, 238, 0.28);
+      --nav-bg: rgba(4, 11, 20, 0.94);
+      --table-head: rgba(14, 34, 56, 0.96);
       --table-pro: rgba(34, 211, 238, 0.08);
       --table-pro-ink: #7dd3fc;
-      --moon-opacity: 0.92;
-      --star-opacity: 0.85;
-      --arc-glow: rgba(96, 198, 255, 0.52);
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --r: 18px;
@@ -72,15 +69,12 @@
       --chip-bg: #ffffff;
       --chip-hot-bg: rgba(2, 132, 199, 0.10);
       --chip-hot-line: rgba(2, 132, 199, 0.45);
-      --shadow-card: 0 18px 46px -24px rgba(10, 25, 41, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-glow: 0 0 0 1px rgba(2, 132, 199, 0.2), 0 28px 70px -28px rgba(2, 132, 199, 0.25);
-      --nav-bg: rgba(241, 246, 251, 0.82);
+      --shadow-card: 0 10px 26px -14px rgba(10, 25, 41, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-glow: 0 0 0 1px rgba(2, 132, 199, 0.2), 0 14px 34px -16px rgba(2, 132, 199, 0.22);
+      --nav-bg: rgba(241, 246, 251, 0.94);
       --table-head: #e2edf6;
       --table-pro: rgba(2, 132, 199, 0.07);
       --table-pro-ink: #0369a1;
-      --moon-opacity: 0.24;
-      --star-opacity: 0;
-      --arc-glow: rgba(2, 132, 199, 0.28);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -144,14 +138,12 @@
 
     .container { max-width: 1140px; margin: 0 auto; padding-inline: 24px; }
 
-    /* Sticky Frosted Glass Navbar */
+    /* Sticky Header (zero live GPU blur shader for instant scrolling) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
@@ -211,7 +203,7 @@
       font-size: 13px;
       box-shadow: 0 8px 24px -10px rgba(34, 211, 238, 0.65);
     }
-    .nav-cta:hover { color: var(--accent-ink); filter: brightness(1.07); }
+    .nav-cta:hover { color: var(--accent-ink); opacity: 0.92; }
 
     /* Buttons */
     .btn {
@@ -248,7 +240,7 @@
       padding-block: 84px 98px;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
-      background: #02060d url("hero-orbit.jpg") right 62% / cover no-repeat;
+      background: #02060d url("hero-orbit.webp") right 62% / cover no-repeat;
     }
     .hero::before {
       content: "";
@@ -264,9 +256,6 @@
         linear-gradient(180deg, rgba(241, 246, 251, 0.72) 0%, rgba(235, 243, 251, 0.55) 60%, var(--bg-deep) 100%),
         linear-gradient(90deg, rgba(241, 246, 251, 0.94) 0%, rgba(241, 246, 251, 0.78) 52%, rgba(226, 239, 250, 0.42) 100%);
     }
-
-    /* Delicate edge vignette for hero depth */
-    .stars, .moon-wrap, .horizon-arc { display: none; }
 
     .hero-grid {
       position: relative;
@@ -849,10 +838,6 @@
 
   <main>
     <section class="hero">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="moon-wrap" aria-hidden="true"><div class="moon"></div></div>
-      <div class="horizon-arc" aria-hidden="true"></div>
-
       <div class="container hero-grid">
         <div>
           <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Live on Chrome &amp; Edge · Zero Cloud Uploads</span>
@@ -880,7 +865,7 @@
             <span class="vdot on"></span><span class="vdot"></span><span class="vdot"></span>
             <span class="v-url">amazon.in/your-orders · OrderVault v1.1 Side Panel</span>
           </div>
-          <img src="preview.png" alt="OrderVault v1.1 Lotus Ledger side panel exporting Amazon orders, CA Tax Pack ZIP, and verified PDF GST invoices" />
+          <img src="preview.webp" width="1024" height="640" decoding="async" fetchpriority="high" alt="OrderVault v1.1 Lotus Ledger side panel exporting Amazon orders, CA Tax Pack ZIP, and verified PDF GST invoices" />
           <figcaption class="viewport-cap">
             <span>Side Panel Preview</span>
             <span>CSV · CA ZIP · Verified PDFs</span>
