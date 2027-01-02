@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
   <title>OrderVault — The Local Archive for Amazon Orders &amp; GST Invoices | SasiLabs</title>
-  <meta name="description" content="Export Amazon order history to Excel-ready CSV/JSON, generate monthly GST/tax summaries, Indian FY presets, and batch-download real PDF tax invoices 100% locally in Chrome and Edge." />
+  <meta name="description" content="Export Amazon order history to Excel Pivot-ready CSVs, Gross vs. Net Spend summaries, 1-page printable Expense PDFs, Indian FY presets, and 1-click Full CA Pack (+PDFs .zip) 100% locally in Chrome and Edge." />
   <style>
     /* Orbital Horizon — deep space navy, silver lunar alabaster, luminous ice-cyan atmosphere & bioluminescent teal */
     :root {
@@ -823,7 +823,7 @@
       <a class="brand" href="./">
         <img src="icon-128.png" alt="OrderVault logo" width="34" height="34" />
         <span class="brand-word">OrderVault</span>
-        <span class="brand-badge">v1.1 · Local</span>
+        <span class="brand-badge">v1.2 · Local</span>
       </a>
       <nav aria-label="Primary navigation">
         <a href="#workflow">How It Works</a>
@@ -846,7 +846,7 @@
             <span class="silver">Own your order archive.</span>
           </h1>
           <p class="hero-lead">
-            Turn Amazon order history into Indian FY (Apr–Mar) summaries, Excel-ready CSV/JSON packs, and verified <code>%PDF-</code> GST tax invoices — 100% locally inside your browser side panel.
+            Turn Amazon order history into Pivot-ready CSVs, Gross vs. Net Spend summaries, 1-page printable PDFs, and verified <code>%PDF-</code> GST tax invoices — bundled in one <strong>Full CA Pack (.zip)</strong>, 100% locally inside your browser.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oglgdkfegnmckphjjlcnogcalkacfdhg" target="_blank" rel="noopener noreferrer">Add to Chrome — Free ↗</a>
@@ -854,8 +854,8 @@
             <a class="btn btn-glass" href="#pricing">Pro — $14.99 / ₹499</a>
           </div>
           <ul class="hero-meta">
-            <li>1-Click CA / Tax Pack (.zip)</li>
-            <li>Indian FY presets</li>
+            <li>1-Click Full CA Pack (+PDFs .zip)</li>
+            <li>Gross vs. Net Spend</li>
             <li>12 Amazon marketplaces</li>
           </ul>
         </div>
@@ -863,12 +863,12 @@
         <figure class="viewport" style="margin:0;">
           <div class="viewport-bar" aria-hidden="true">
             <span class="vdot on"></span><span class="vdot"></span><span class="vdot"></span>
-            <span class="v-url">amazon.in/your-orders · OrderVault v1.1 Side Panel</span>
+            <span class="v-url">amazon.in/your-orders · OrderVault v1.2 Side Panel</span>
           </div>
-          <img src="preview.webp" width="1024" height="640" decoding="async" fetchpriority="high" alt="OrderVault v1.1 Lotus Ledger side panel exporting Amazon orders, CA Tax Pack ZIP, and verified PDF GST invoices" />
+          <img src="preview.webp" width="1024" height="640" decoding="async" fetchpriority="high" alt="OrderVault v1.2 Lotus Ledger side panel with 1-click Full CA Pack (+PDFs .zip), Indian FY presets, fast monthly update, and printable Expense Summary" />
           <figcaption class="viewport-cap">
-            <span>Side Panel Preview</span>
-            <span>CSV · CA ZIP · Verified PDFs</span>
+            <span>Side Panel Preview · v1.2</span>
+            <span>CSV · 1-Page Report · Verified PDFs</span>
           </figcaption>
         </figure>
       </div>
@@ -884,17 +884,17 @@
           <article class="glass-card">
             <div class="orb">01</div>
             <h3>Scan Any Year or FY</h3>
-            <p>Choose past 30 days, 3 months, calendar years, or one-click <strong>Indian FY (Apr–Mar)</strong> presets right beside your signed-in Amazon tab.</p>
+            <p>Pick past 30 days, 3 months, any year, or <strong>Indian FY (Apr–Mar)</strong> presets. Enable <strong>Stop at already-saved orders</strong> for fast monthly updates.</p>
           </article>
           <article class="glass-card">
             <div class="orb">02</div>
-            <h3>Export CA / Tax Pack</h3>
-            <p>Bundle Excel-ready <strong>Orders CSV</strong>, <strong>Items CSV</strong>, <strong>Monthly GST Summary</strong>, and full JSON backup inside one local <code>.zip</code> file.</p>
+            <h3>1-Click Full CA Pack</h3>
+            <p>Bundle Pivot-ready <strong>Orders &amp; Items CSVs</strong> (<code>Month</code>, <code>FY</code>, <code>Flag</code>), <strong>Gross vs. Net Summary</strong>, <strong>Expense HTML</strong>, JSON &amp; PDFs inside one local <code>.zip</code>.</p>
           </article>
           <article class="glass-card">
             <div class="orb">03</div>
-            <h3>Batch Verified PDFs</h3>
-            <p>Finds real PDF tax invoices inside Amazon&rsquo;s invoice menus, skips warranty slips, checks <code>%PDF-</code> headers, and files them cleanly in <code>Downloads/OrderVault/</code>.</p>
+            <h3>Verified PDFs &amp; 1-Page Report</h3>
+            <p>Auto-resolves menus with smart 503 retry/backoff, verifies real <code>%PDF-</code> bytes, and saves a crisp <strong>1-page print-to-PDF Expense Summary</strong>.</p>
           </article>
         </div>
       </div>
@@ -907,10 +907,10 @@
           <h3 style="font-size:24px;">Built for India GST &amp; 11 Global Storefronts.</h3>
           <ul class="spec-list">
             <li><span>Honest <strong>₹499 UPI one-time pricing</strong> for Indian freelancers, sellers &amp; CAs — no $29/mo subscription.</span></li>
-            <li><span>Downloads real digitally signed GST tax invoices &amp; credit notes straight to disk.</span></li>
-            <li><span>Validates real <code>%PDF-</code> bytes so Amazon 503 error pages never save as corrupt files.</span></li>
-            <li><span>Separates printable HTML receipts from direct PDF tax invoices cleanly.</span></li>
-            <li><span>Formula-injection-safe UTF-8 CSV output &amp; automatic pause on sign-in prompts.</span></li>
+            <li><span>Tracks <strong>Gross vs. Net Spend</strong> across Cancelled &amp; Refunded orders without false-flagging &ldquo;Return window closed&rdquo;.</span></li>
+            <li><span>Smart <strong>503 retry/backoff pacing</strong> + <code>%PDF-</code> header checks so Amazon error pages never save as corrupt files.</span></li>
+            <li><span>Zero-script <strong>1-page Printable Expense Summary</strong> (<code>Ctrl+P</code> to PDF) included in every pack.</span></li>
+            <li><span>Formula-injection-safe UTF-8 CSV output with <code>Month</code>, <code>FY</code> &amp; <code>Accounting Flag</code> Pivot columns.</span></li>
           </ul>
         </div>
 
@@ -960,7 +960,7 @@
                 <td class="pro-col">Unlimited</td>
               </tr>
               <tr>
-                <th scope="row">Orders, Items, Tax CSV &amp; CA ZIP</th>
+                <th scope="row">Full CA Pack (+PDFs .zip) &amp; CSVs</th>
                 <td>Hours of Excel work</td>
                 <td>Up to 15 orders / file</td>
                 <td class="pro-col">Unlimited</td>
@@ -972,7 +972,13 @@
                 <td class="pro-col">Unlimited</td>
               </tr>
               <tr>
-                <th scope="row">Skip Warranty / Pslip PDFs</th>
+                <th scope="row">Gross vs. Net Spend &amp; 1-page PDF report</th>
+                <td>Manual formulas &amp; formatting</td>
+                <td>Included</td>
+                <td class="pro-col">Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Skip Warranty &amp; Packing Slips</th>
                 <td>Manual sorting</td>
                 <td>Included</td>
                 <td class="pro-col">Included</td>
@@ -1009,10 +1015,10 @@
               <div class="price-note">No sign-up · Test on your real orders first</div>
             </div>
             <ul>
-              <li>Scan unlimited pages &amp; preview orders locally</li>
-              <li>Export up to 15 orders per CSV, JSON or CA ZIP</li>
+              <li>Scan unlimited pages &amp; fast monthly incremental updates</li>
+              <li>Export up to 15 orders per CSV, JSON or CA Pack ZIP</li>
               <li>Download up to 5 verified PDF invoices</li>
-              <li>Indian FY presets &amp; Lotus / Canopy themes</li>
+              <li>Net Spend tracking &amp; 1-page Expense Summary HTML</li>
             </ul>
             <div style="display:flex;flex-direction:column;gap:10px;">
               <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oglgdkfegnmckphjjlcnogcalkacfdhg" target="_blank" rel="noopener noreferrer">Add to Chrome — Free ↗</a>
@@ -1027,7 +1033,7 @@
               <div class="price-note">One-time unlock · No subscription · + applicable tax</div>
             </div>
             <ul>
-              <li>Unlimited Orders CSV, Items CSV, Tax CSV &amp; CA ZIP</li>
+              <li>Unlimited 1-Click Full CA Pack (+PDFs .zip) &amp; Pivot CSVs</li>
               <li>Unlimited bulk verified PDF tax invoice downloads</li>
               <li>Tax-invoices-only filter (skip warranty &amp; packing slips)</li>
               <li>Instant key activation on up to 3 browser profiles</li>
